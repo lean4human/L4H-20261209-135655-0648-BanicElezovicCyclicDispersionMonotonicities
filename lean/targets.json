@@ -24,6 +24,30 @@
           "value": "这两个不等式询问改变箱数或抽样次数时，精确的循环离散度在有限样本下是否会出现反向变化。答案决定了比较不同箱数或抽样次数的直方图时，离散度能否按相应参数排序。"
         }
       },
+      "review": {
+        "boundary_cases": "Both n=3 and n=4 remain in scope as in Corollary 3.4. The n=3 cycle closes by the same successor, and the N=1 law gives zero cyclic dispersion.",
+        "correspondence": {
+          "conclusion": "The first conjunct compares n+1 on the left with n at fixed N. The second compares N on the left with N+1 at fixed n. Both inequalities are weak.",
+          "correspondence": "Finite weighted Dirac measures give the count law at each argument. The cyclic successor supplies wrap-around, and adjacent comparisons are equivalent to weak monotonicity on each integer interval.",
+          "definitions": "Use the multinomial mass from §2.1, Eq. (2.2), at p_i=1/n, the closing edge from Eq. (2.17) and §2.5, and the dispersion from Corollary 3.5, Eq. (3.3).",
+          "hypotheses": "There are at least three bins, as in the cyclic variance setup and boundary cases in Theorem 3.1 and Corollary 3.4. Positive integer N is the number of independent draws and the variance divisor.",
+          "reviewer": "site-review-y_zHfF5YGmyxpSwsjoz8B7c6xCp2ROpqQkZId3M_UE8",
+          "scope": "Remark 3.12 supplies the exact finite-sample comparisons. Corollary 3.5 supplies the limit toward σ∞. Remark 3.13 addresses the separate question of an interior mode in the full bin-count profile.",
+          "source_statement": "Banić and Elezović, arXiv:2611.14735v1, Remark 3.12, printed p. 15, asks about exact global decrease in the bin count and increase in the draw count."
+        },
+        "dependencies": "The Lean definitions use Mathlib finite sums, factorials, finRotate, probability variance and real square root. The source facts fixing the model and scale are Eq. (2.2), Eq. (2.17), §2.5 and Corollary 3.5.",
+        "domains": "The target uses natural n ≥ 3 and N ≥ 1. Bin indices lie in Fin n and counts range from zero to N, with positive mass only on total N.",
+        "evidence": {
+          "audit_sha256": "718092f2ef9f167c748ad420cabf512c5711f28015b197ddb6b413d5518b1d34",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e351c52d68a0ec4ccb073fb289ec6a620f23b5e7f685c60f4fd433abaf152482"
+        },
+        "nonvacuity": "All admissible masses sum to one by the multinomial theorem. The admissible pair n=3, N=4 has positive-mass count vectors with distinct variations and is the starting pair of the pinned bin-count comparison.",
+        "preparer": "site-publication-d57cb0b4036161b05a50780a131b6817790ed45b",
+        "reviewer": "site-review-y_zHfF5YGmyxpSwsjoz8B7c6xCp2ROpqQkZId3M_UE8",
+        "source_sha256": "b410dcdb6dc79e86ac78bad7375dd8586f07e4417c65496290bdee83f6401e06",
+        "target_digest": "74a530800af973029a4c8d567e9b3c1fd79e25019b3414b304b90aec0327f703"
+      },
       "source": {
         "authors": [
           "Nikola Banić",
@@ -35,7 +59,7 @@
         "revision": "d57cb0b4036161b05a50780a131b6817790ed45b",
         "sha256": "b410dcdb6dc79e86ac78bad7375dd8586f07e4417c65496290bdee83f6401e06"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "74a530800af973029a4c8d567e9b3c1fd79e25019b3414b304b90aec0327f703"
     }
   }

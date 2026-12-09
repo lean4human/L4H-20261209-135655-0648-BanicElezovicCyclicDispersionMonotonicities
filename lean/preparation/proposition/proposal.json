@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The variance is taken under the uniform multinomial law. A vector of nonnegative integer counts \\((k_1,\\ldots,k_n)\\) with sum \\(N\\) has probability \\(N!n^{-N}/\\prod_{i=1}^{n}k_i!\\), and all other count vectors have probability zero.",
+      "id": "uniform_multinomial_law",
+      "lean_fragment": "abbrev BanicElezovicCyclicDispersion.CountVector (n N : ℕ) := Fin n → Fin (N + 1)\n\ninstance BanicElezovicCyclicDispersion.countVectorMeasurableSpace (n N : ℕ) :\n    MeasurableSpace (BanicElezovicCyclicDispersion.CountVector n N) := ⊤\n\n/-- The source's multinomial mass, specialized to p_i = 1/n. -/\nnoncomputable def BanicElezovicCyclicDispersion.multinomialMass (n N : ℕ)\n    (k : BanicElezovicCyclicDispersion.CountVector n N) : ℝ≥0∞ :=\n  if (∑ i : Fin n, (k i).val) = N then\n    ((N.factorial : ℝ≥0∞) / ∏ i : Fin n, ((k i).val.factorial : ℝ≥0∞)) *\n      (1 / (n : ℝ≥0∞)) ^ N\n  else 0\n\n/-- The actual count-vector law, using the source's mass function. -/\nnoncomputable def BanicElezovicCyclicDispersion.multinomialLaw (n N : ℕ) :\n    MeasureTheory.Measure (BanicElezovicCyclicDispersion.CountVector n N) :=\n  ∑ k : BanicElezovicCyclicDispersion.CountVector n N,\n    BanicElezovicCyclicDispersion.multinomialMass n N k •\n      MeasureTheory.Measure.dirac k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set \\(X_{n+1}=X_1\\) and define the cyclic total variation and its dispersion by\n\\[\nd^c=\\sum_{i=1}^{n}|X_{i+1}-X_i|",
+      "id": "cyclic_total_variation",
+      "lean_fragment": "def BanicElezovicCyclicDispersion.cyclicVariation (n N : ℕ)\n    (k : BanicElezovicCyclicDispersion.CountVector n N) : ℝ :=\n  ∑ i : Fin n, |((k (finRotate n i)).val : ℝ) - ((k i).val : ℝ)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma_c(n,N)=\\sqrt{\\frac{\\operatorname{Var}(d^c)}{N}}.",
+      "id": "normalized_dispersion",
+      "lean_fragment": "noncomputable def BanicElezovicCyclicDispersion.dispersionSquared (n N : ℕ) : ℝ :=\n  ProbabilityTheory.variance (BanicElezovicCyclicDispersion.cyclicVariation n N)\n    (BanicElezovicCyclicDispersion.multinomialLaw n N) / (N : ℝ)\n\n/-- The nonnegative dispersion sigma_c(n,N). -/\nnoncomputable def BanicElezovicCyclicDispersion.dispersion (n N : ℕ) : ℝ :=\n  Real.sqrt (BanicElezovicCyclicDispersion.dispersionSquared n N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. \\(\\sigma_c(n+1,N)\\leq \\sigma_c(n,N)\\).",
+      "id": "bin_count_monotonicity",
+      "lean_fragment": "  (∀ (n N : ℕ), 3 ≤ n → 1 ≤ N →\n    BanicElezovicCyclicDispersion.dispersion (n + 1) N ≤\n      BanicElezovicCyclicDispersion.dispersion n N) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. \\(\\sigma_c(n,N)\\leq \\sigma_c(n,N+1)\\).",
+      "id": "sample_size_monotonicity",
+      "lean_fragment": "  (∀ (n N : ℕ), 3 ≤ n → 1 ≤ N →\n    BanicElezovicCyclicDispersion.dispersion n N ≤\n      BanicElezovicCyclicDispersion.dispersion n (N + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d57cb0b4036161b05a50780a131b6817790ed45b",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both weak monotonicities of the exact uniform multinomial dispersion as a conjunction of adjacent comparisons on the original integer domain.",
+      "credit": "Nikola Banić and Neven Elezović posed the directions in Remark 3.12 and established the asymptotic context in Corollary 3.5 and Proposition 3.7. TrureTuring contributors supplied the fixed Lean refutation of the conjunction.",
+      "motivation": "The two finite-sample comparisons ask how the variance per draw of the closed-chain histogram statistic changes when the number of bins or draws increases.",
+      "statement": "For integers \\(n\\geq 3\\) and \\(N\\geq 1\\), let \\((X_1,\\ldots,X_n)\\) count the outcomes of \\(N\\) independent trials in which each of the \\(n\\) bins has probability \\(1/n\\). Set \\(X_{n+1}=X_1\\) and define the cyclic total variation and its dispersion by\n\\[\nd^c=\\sum_{i=1}^{n}|X_{i+1}-X_i|,\\qquad\n\\sigma_c(n,N)=\\sqrt{\\frac{\\operatorname{Var}(d^c)}{N}}.\n\\]\nDo both of the following inequalities hold for every such pair \\((n,N)\\)?\n\n1. \\(\\sigma_c(n+1,N)\\leq \\sigma_c(n,N)\\).\n2. \\(\\sigma_c(n,N)\\leq \\sigma_c(n,N+1)\\).",
+      "title": "Two monotonicity questions for cyclic multinomial dispersion (Banić–Elezović, Remark 3.12)"
+    },
+    "zh": {
+      "contribution": "冻结目标在原整数定义域内用相邻参数的两个弱不等式表达精确均匀多项分布离散度的两项单调性，并取两者的合取。",
+      "credit": "Nikola Banić 和 Neven Elezović 在备注 3.12 提出两个单调性方向，并在推论 3.5 和命题 3.7 给出渐近结果。TrureTuring 贡献者提供了固定版本的 Lean 合取否证。",
+      "motivation": "这两项有限样本比较询问，增加箱数或抽样次数时，闭合直方图总变差的每次抽样方差如何变化。",
+      "statement": "设 \\(n\\geq 3\\) 和 \\(N\\geq 1\\) 为整数。在 \\(N\\) 次独立试验中，每次以 \\(1/n\\) 的概率选中 \\(n\\) 个箱中的任一箱。记 \\((X_1,\\ldots,X_n)\\) 为各箱的计数。令 \\(X_{n+1}=X_1\\)，定义循环总变差及其离散度为\n\\[\nd^c=\\sum_{i=1}^{n}|X_{i+1}-X_i|,\\qquad\n\\sigma_c(n,N)=\\sqrt{\\frac{\\operatorname{Var}(d^c)}{N}}.\n\\]\n对于每一对这样的 \\((n,N)\\)，以下两个不等式是否同时成立？\n\n1. \\(\\sigma_c(n+1,N)\\leq \\sigma_c(n,N)\\).\n2. \\(\\sigma_c(n,N)\\leq \\sigma_c(n,N+1)\\).",
+      "title": "多项分布循环总变差离散度的两项单调性（Banić–Elezović，备注 3.12）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-135655-0648-BanicElezovicCyclicDispersionMonotonicities",
+  "review_scope": {
+    "boundary_cases": "Both n=3 and n=4 remain in scope as in Corollary 3.4. The n=3 cycle closes by the same successor, and the N=1 law gives zero cyclic dispersion.",
+    "correspondence": {
+      "conclusion": "The first conjunct compares n+1 on the left with n at fixed N. The second compares N on the left with N+1 at fixed n. Both inequalities are weak.",
+      "correspondence": "Finite weighted Dirac measures give the count law at each argument. The cyclic successor supplies wrap-around, and adjacent comparisons are equivalent to weak monotonicity on each integer interval.",
+      "definitions": "Use the multinomial mass from §2.1, Eq. (2.2), at p_i=1/n, the closing edge from Eq. (2.17) and §2.5, and the dispersion from Corollary 3.5, Eq. (3.3).",
+      "hypotheses": "There are at least three bins, as in the cyclic variance setup and boundary cases in Theorem 3.1 and Corollary 3.4. Positive integer N is the number of independent draws and the variance divisor.",
+      "reviewer": "site-review-y_zHfF5YGmyxpSwsjoz8B7c6xCp2ROpqQkZId3M_UE8",
+      "scope": "Remark 3.12 supplies the exact finite-sample comparisons. Corollary 3.5 supplies the limit toward σ∞. Remark 3.13 addresses the separate question of an interior mode in the full bin-count profile.",
+      "source_statement": "Banić and Elezović, arXiv:2611.14735v1, Remark 3.12, printed p. 15, asks about exact global decrease in the bin count and increase in the draw count."
+    },
+    "dependencies": "The Lean definitions use Mathlib finite sums, factorials, finRotate, probability variance and real square root. The source facts fixing the model and scale are Eq. (2.2), Eq. (2.17), §2.5 and Corollary 3.5.",
+    "domains": "The target uses natural n ≥ 3 and N ≥ 1. Bin indices lie in Fin n and counts range from zero to N, with positive mass only on total N.",
+    "nonvacuity": "All admissible masses sum to one by the multinomial theorem. The admissible pair n=3, N=4 has positive-mass count vectors with distinct variations and is the starting pair of the pinned bin-count comparison.",
+    "preparer": "site-publication-d57cb0b4036161b05a50780a131b6817790ed45b",
+    "reviewer": "site-review-y_zHfF5YGmyxpSwsjoz8B7c6xCp2ROpqQkZId3M_UE8",
+    "source_sha256": "b410dcdb6dc79e86ac78bad7375dd8586f07e4417c65496290bdee83f6401e06",
+    "target_digest": "74a530800af973029a4c8d567e9b3c1fd79e25019b3414b304b90aec0327f703"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikola Banić",
+      "Neven Elezović"
+    ],
+    "locator": "arXiv:2611.14735v1, Remark 3.12, “Two observed monotonicities” (printed p. 15), both clauses.",
+    "path": "README.md",
+    "prior_credit": "Banić and Elezović prove the fixed-bin limit in Corollary 3.5 and decreasing bin-count dependence of the first-order approximation in Proposition 3.7. The TrureTuring contributors refute the conjunction in BanicR312Settlement.result by showing that at four draws the dispersion increases from three to four bins.",
+    "revision": "d57cb0b4036161b05a50780a131b6817790ed45b",
+    "sha256": "b410dcdb6dc79e86ac78bad7375dd8586f07e4417c65496290bdee83f6401e06"
+  },
+  "source_digest": "b410dcdb6dc79e86ac78bad7375dd8586f07e4417c65496290bdee83f6401e06",
+  "sources": {
+    "README.md": {
+      "sha256": "b410dcdb6dc79e86ac78bad7375dd8586f07e4417c65496290bdee83f6401e06"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Logic.Equiv.Fin.Rotate\nimport Mathlib.Probability.Moments.Variance\nimport Mathlib.Analysis.SpecialFunctions.Sqrt\n\nopen scoped BigOperators ENNReal\n\n/-- Bin counts, bounded by the sample size. The law below enforces their total. -/\nabbrev BanicElezovicCyclicDispersion.CountVector (n N : ℕ) := Fin n → Fin (N + 1)\n\ninstance BanicElezovicCyclicDispersion.countVectorMeasurableSpace (n N : ℕ) :\n    MeasurableSpace (BanicElezovicCyclicDispersion.CountVector n N) := ⊤\n\n/-- The source's multinomial mass, specialized to p_i = 1/n. -/\nnoncomputable def BanicElezovicCyclicDispersion.multinomialMass (n N : ℕ)\n    (k : BanicElezovicCyclicDispersion.CountVector n N) : ℝ≥0∞ :=\n  if (∑ i : Fin n, (k i).val) = N then\n    ((N.factorial : ℝ≥0∞) / ∏ i : Fin n, ((k i).val.factorial : ℝ≥0∞)) *\n      (1 / (n : ℝ≥0∞)) ^ N\n  else 0\n\n/-- The actual count-vector law, using the source's mass function. -/\nnoncomputable def BanicElezovicCyclicDispersion.multinomialLaw (n N : ℕ) :\n    MeasureTheory.Measure (BanicElezovicCyclicDispersion.CountVector n N) :=\n  ∑ k : BanicElezovicCyclicDispersion.CountVector n N,\n    BanicElezovicCyclicDispersion.multinomialMass n N k •\n      MeasureTheory.Measure.dirac k\n\n/-- X_{n+1}=X_1 is implemented by Mathlib's cyclic permutation. -/\ndef BanicElezovicCyclicDispersion.cyclicVariation (n N : ℕ)\n    (k : BanicElezovicCyclicDispersion.CountVector n N) : ℝ :=\n  ∑ i : Fin n, |((k (finRotate n i)).val : ℝ) - ((k i).val : ℝ)|\n\n/-- The source's sigma_c^2(n,N) = Var(d^c)/N. -/\nnoncomputable def BanicElezovicCyclicDispersion.dispersionSquared (n N : ℕ) : ℝ :=\n  ProbabilityTheory.variance (BanicElezovicCyclicDispersion.cyclicVariation n N)\n    (BanicElezovicCyclicDispersion.multinomialLaw n N) / (N : ℝ)\n\n/-- The nonnegative dispersion sigma_c(n,N). -/\nnoncomputable def BanicElezovicCyclicDispersion.dispersion (n N : ℕ) : ℝ :=\n  Real.sqrt (BanicElezovicCyclicDispersion.dispersionSquared n N)\n\n/-- Remark 3.12: both global monotonicities, on the original parameter domain. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (n N : ℕ), 3 ≤ n → 1 ≤ N →\n    BanicElezovicCyclicDispersion.dispersion (n + 1) N ≤\n      BanicElezovicCyclicDispersion.dispersion n N) ∧\n  (∀ (n N : ℕ), 3 ≤ n → 1 ≤ N →\n    BanicElezovicCyclicDispersion.dispersion n N ≤\n      BanicElezovicCyclicDispersion.dispersion n (N + 1))\n",
+    "state": "preparing",
+    "target_digest": "74a530800af973029a4c8d567e9b3c1fd79e25019b3414b304b90aec0327f703"
+  },
+  "target_id": "proposition"
+}
