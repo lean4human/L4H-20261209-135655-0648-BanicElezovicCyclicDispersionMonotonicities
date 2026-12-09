@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A coordinate equal to N is included. Zero counts have factorial 1, and points in the ambient carrier whose total differs from N have zero mass.",
+      "clause": "uniform_multinomial_law",
+      "conclusion": "For a vector with total N the product of N categorical factors is (1/n)^N, so the assigned mass is N! times that factor divided by the product of count factorials.",
+      "definitions": "Fin n → Fin (N + 1) contains all count vectors with total N. The top measurable space makes each singleton measurable, and the law is the finite sum of Dirac measures weighted by the source mass.",
+      "dependencies": "The target uses finite indexing, factorials, extended nonnegative weights and Dirac measures to encode Eq. (2.2). The weight formula and the carrier bound suffice to determine the count law.",
+      "hypotheses": "The model has N independent draws with the same probability 1/n for each bin. Equation (2.2) gives the weight on the total-N slice and zero elsewhere.",
+      "nonvacuity": "Concentrating all draws in a single bin gives a support point of positive mass for every n ≥ 3 and N ≥ 1. The multinomial theorem normalizes all the masses to one.",
+      "quantifiers": "Both inequalities use the count law for each admissible natural n and N. Its carrier ranges over every assignment of a count in 0 through N to each of the n indices.",
+      "scope_and_credit": "Banić and Elezović give the general mass in §2.1, Eq. (2.2), p. 3, and specialize to uniform bins in §2.5, p. 7. These definitions support both clauses of Remark 3.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the sum contains the three edges of the triangle, each once. A zero count remains a valid endpoint and contributes through the same real absolute difference.",
+      "clause": "cyclic_total_variation",
+      "conclusion": "The sum is the paper’s d^c. The final term is the difference between the first and last counts in absolute value, as in Eq. (2.17).",
+      "definitions": "The cyclic successor finRotate n sends the last index to the first. The summand is the absolute difference of two counts after coercion to real numbers.",
+      "dependencies": "The definition uses finRotate, real coercions, absolute value and a finite sum. Its variance uses the joint count law, which accounts for dependence between edges.",
+      "hypotheses": "Use the same count vector on every edge of the n-bin ring, with X_{n+1}=X_1. The count-vector law supplies the joint distribution of these edges.",
+      "nonvacuity": "At n=3 and N=4 the vectors (4,0,0) and (2,2,0) both have positive mass and give different cyclic variations, so the statistic can vary on the support.",
+      "quantifiers": "For each admissible n and N and each count vector, the sum runs over all n bin indices with one term for the edge leaving each index.",
+      "scope_and_credit": "Equation (2.17) and §2.5 on p. 7 define the statistic in the paper. The cyclic closure is part of both monotonicity clauses and the linear statistic in §4 has a separate definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=1 each admissible cycle has constant variation 2 on the support and dispersion zero. Real.sqrt handles the zero variance that occurs on this boundary.",
+      "clause": "normalized_dispersion",
+      "conclusion": "The resulting quantity is the paper’s σ_c(n,N). This is a finite-sample variance normalization by N followed by a square root.",
+      "definitions": "dispersionSquared computes the variance of cyclicVariation under multinomialLaw divided by N as a real. dispersion takes its nonnegative real square root.",
+      "dependencies": "Corollary 3.5, Eq. (3.3) uses Var(d^c)/N as σ_c². ProbabilityTheory.variance and Real.sqrt implement that normalization and its nonnegative root.",
+      "hypotheses": "The finite carrier gives bounded variation and finite moments. The multinomial mass gives a probability measure and the hypothesis N ≥ 1 makes the normalizing divisor positive.",
+      "nonvacuity": "At n=3 and N=4 distinct variation values occur with positive probability, which gives a positive variance and dispersion at an admissible pair.",
+      "quantifiers": "For every admissible parameter pair, evaluate the variance under the multinomial law with exactly that pair of parameters and divide by its own sample size.",
+      "scope_and_credit": "Banić and Elezović prove the fixed-bin limit in Corollary 3.5, p. 11. Remark 3.12 asks about comparisons of these exact dispersions, and the limit is already established in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint n=3 is compared with 4, and the domain also includes N=1. Equality at one draw fits the weak inequality.",
+      "clause": "bin_count_monotonicity",
+      "conclusion": "The desired comparison is σ_c(n+1,N) ≤ σ_c(n,N). For each fixed N, iterating these weak adjacent comparisons is equivalent to a weakly decreasing integer profile.",
+      "definitions": "Each side is the exact square-root normalized variance of the uniform cycle with its own number of bins. The categorical probabilities are respectively 1/(n+1) and 1/n.",
+      "dependencies": "This clause uses the uniform law, cyclic edge sum and normalized dispersion in Target.lean. Proposition 3.7 proves the first-order profile comparison and gives a conditional exact comparison on a range.",
+      "hypotheses": "Both sides use N draws and uniform bin probabilities. The target uses the stated lower bound on n and adds one to the bin count on the left.",
+      "nonvacuity": "The hypotheses admit n=3 and N=4 with positive-mass outcomes in both bin counts. This comparison is the admissible strict reversal used by the fixed upstream theorem.",
+      "quantifiers": "The first conjunct quantifies over all natural n and N with n ≥ 3 and N ≥ 1. It compares n+1 with n at the same N.",
+      "scope_and_credit": "The direction decreasing in n appears in Remark 3.12, p. 15. TrureTuring’s BanicR312Settlement.result uses the reverse comparison at four draws to refute the conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first comparison is N=1 against N=2. The one-draw dispersion is zero, and the upper value is defined by the same cyclic variance formula on two draws.",
+      "clause": "sample_size_monotonicity",
+      "conclusion": "The desired comparison is σ_c(n,N) ≤ σ_c(n,N+1). For each fixed n, these weak adjacent comparisons give the weakly increasing profile on positive integers.",
+      "definitions": "The two dispersions use separate multinomial count laws with totals N and N+1, identical bin probabilities 1/n, and their respective variance divisors N and N+1.",
+      "dependencies": "This clause uses the two exact finite-sample laws and their normalized variances. Corollary 3.5 supplies the fixed-bin limit that Remark 3.12 cites for the asymptotic context.",
+      "hypotheses": "Both count laws have n uniformly chosen bins with cyclic closure. The successor sample size N+1 is positive for every admissible N.",
+      "nonvacuity": "For n=4 and N=4 both sample sizes belong to the domain. The archive records a separate reversal at this pair in its BothReversals evidence.",
+      "quantifiers": "The second conjunct independently quantifies over all natural n and N with n ≥ 3 and N ≥ 1. It compares N with N+1 at the same n.",
+      "scope_and_credit": "The direction increasing in N appears in Remark 3.12, p. 15. The cited public refutation uses the bin-count clause to settle the conjunction. The archive separately attributes the sample-size reversal to BothReversals.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e351c52d68a0ec4ccb073fb289ec6a620f23b5e7f685c60f4fd433abaf152482",
+  "repository": "lean4human/L4H-20261209-135655-0648-BanicElezovicCyclicDispersionMonotonicities",
+  "reviewer_operation": "site-review-y_zHfF5YGmyxpSwsjoz8B7c6xCp2ROpqQkZId3M_UE8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the uniform multinomial count law and the cyclic closing edge from §2.1 and §2.5, then uses the nonnegative square root of Var(d^c)/N as in Corollary 3.5. Its two numbered comparisons match the exact global directions stated in Remark 3.12. Target.lean jointly requires them over the entire integer domain n ≥ 3 and N ≥ 1. Adjacent weak comparisons generate all comparisons on each fixed-parameter integer profile. The limit mentioned in Remark 3.12 is established in Corollary 3.5. Proposition 3.7 addresses the first-order approximation and a conditional range, while Remark 3.13 poses the full-profile mode question separately.",
+  "source_digest": "b410dcdb6dc79e86ac78bad7375dd8586f07e4417c65496290bdee83f6401e06",
+  "target_id": "proposition"
+}
