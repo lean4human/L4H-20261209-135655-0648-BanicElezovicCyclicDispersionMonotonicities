@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-135655-0648-BanicElezovicCyclicDispersionMonotonicities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers \\(n\\geq 3\\) and \\(N\\geq 1\\), let \\((X_1,\\ldots,X_n)\\) count the outcomes of \\(N\\) independent trials in which each of the \\(n\\) bins has probability \\(1/n\\). Set \\(X_{n+1}=X_1\\) and define the cyclic total variation and its dispersion by\n\\[\nd^c=\\sum_{i=1}^{n}|X_{i+1}-X_i|,\\qquad\n\\sigma_c(n,N)=\\sqrt{\\frac{\\operatorname{Var}(d^c)}{N}}.\n\\]\nDo both of the following inequalities hold for every such pair \\((n,N)\\)?\n\n1. \\(\\sigma_c(n+1,N)\\leq \\sigma_c(n,N)\\).\n2. \\(\\sigma_c(n,N)\\leq \\sigma_c(n,N+1)\\).",
+          "title": "Two monotonicity questions for cyclic multinomial dispersion (Banić–Elezović, Remark 3.12)",
+          "value": "The two inequalities ask whether the exact cyclic dispersion can have finite-sample reversals as the bin count or sample size changes. Their answers determine what ordering can be inferred when comparing the cyclic statistic across histogram sizes."
+        },
+        "zh": {
+          "statement": "设 \\(n\\geq 3\\) 和 \\(N\\geq 1\\) 为整数。在 \\(N\\) 次独立试验中，每次以 \\(1/n\\) 的概率选中 \\(n\\) 个箱中的任一箱。记 \\((X_1,\\ldots,X_n)\\) 为各箱的计数。令 \\(X_{n+1}=X_1\\)，定义循环总变差及其离散度为\n\\[\nd^c=\\sum_{i=1}^{n}|X_{i+1}-X_i|,\\qquad\n\\sigma_c(n,N)=\\sqrt{\\frac{\\operatorname{Var}(d^c)}{N}}.\n\\]\n对于每一对这样的 \\((n,N)\\)，以下两个不等式是否同时成立？\n\n1. \\(\\sigma_c(n+1,N)\\leq \\sigma_c(n,N)\\).\n2. \\(\\sigma_c(n,N)\\leq \\sigma_c(n,N+1)\\).",
+          "title": "多项分布循环总变差离散度的两项单调性（Banić–Elezović，备注 3.12）",
+          "value": "这两个不等式询问改变箱数或抽样次数时，精确的循环离散度在有限样本下是否会出现反向变化。答案决定了比较不同箱数或抽样次数的直方图时，离散度能否按相应参数排序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikola Banić",
+          "Neven Elezović"
+        ],
+        "locator": "arXiv:2611.14735v1, Remark 3.12, “Two observed monotonicities” (printed p. 15), both clauses.",
+        "path": "README.md",
+        "prior_credit": "Banić and Elezović prove the fixed-bin limit in Corollary 3.5 and decreasing bin-count dependence of the first-order approximation in Proposition 3.7. The TrureTuring contributors refute the conjunction in BanicR312Settlement.result by showing that at four draws the dispersion increases from three to four bins.",
+        "revision": "d57cb0b4036161b05a50780a131b6817790ed45b",
+        "sha256": "b410dcdb6dc79e86ac78bad7375dd8586f07e4417c65496290bdee83f6401e06"
+      },
+      "state": "preparing",
+      "target_digest": "74a530800af973029a4c8d567e9b3c1fd79e25019b3414b304b90aec0327f703"
+    }
+  }
 }
